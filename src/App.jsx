@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   aiPosterWorks,
   aiWorks,
@@ -511,6 +511,7 @@ function WorkModal({ work, onClose }) {
 
 function Projects() {
   const [activeWork, setActiveWork] = useState(null)
+  const carouselInteractionRef = useRef(null)
   const closeWork = () => setActiveWork(null)
   const imageWorks = [...aiPosterWorks, ...posterWorks]
   const carouselItems = imageWorks.map((work) => ({
@@ -520,6 +521,39 @@ function Projects() {
       alt: work.title,
     },
   }))
+
+  useEffect(() => {
+    const region = carouselInteractionRef.current?.querySelector('[role="region"]')
+    if (!region) return undefined
+
+    let lastWheelStep = 0
+    const handleWheel = (event) => {
+      const horizontalDelta = Math.abs(event.deltaX)
+      const verticalDelta = Math.abs(event.deltaY)
+      const isHorizontalGesture =
+        horizontalDelta > 0 && horizontalDelta >= verticalDelta * 0.75
+      const isShiftWheel = event.shiftKey && verticalDelta > 0
+
+      if (!isHorizontalGesture && !isShiftWheel) return
+
+      event.preventDefault()
+      const delta = isHorizontalGesture ? event.deltaX : event.deltaY
+      const now = performance.now()
+      if (Math.abs(delta) < 1 || now - lastWheelStep < 90) return
+      lastWheelStep = now
+
+      region.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: delta > 0 ? 'ArrowRight' : 'ArrowLeft',
+          bubbles: true,
+          cancelable: true,
+        }),
+      )
+    }
+
+    region.addEventListener('wheel', handleWheel, { passive: false })
+    return () => region.removeEventListener('wheel', handleWheel)
+  }, [])
 
   return (
     <section className="projects section-pad" id="projects">
@@ -568,32 +602,34 @@ function Projects() {
               <span>08 IMAGE WORKS</span>
               <p>拖动浏览 · 使用方向键切换 · 空格暂停</p>
             </div>
-            <CurvedCarousel
-              items={carouselItems}
-              curve={0.55}
-              autoplay
-              speed={18}
-              direction="Left"
-              showCaptions
-              showNumbers
-              cardWidth={270}
-              cardHeight={380}
-              gap={34}
-              radius={12}
-              momentum={0.92}
-              paper="#d6bfd3"
-              cardBorder="rgba(43, 36, 51, 0.16)"
-              captionSize={13}
-              captionWeight={500}
-              captionColor="#f7f4ee"
-              numberSize={10}
-              captionPadding={17}
-              captionFade={0.68}
-              style={{
-                width: '100%',
-                height: 'clamp(430px, 39vw, 640px)',
-              }}
-            />
+            <div ref={carouselInteractionRef}>
+              <CurvedCarousel
+                items={carouselItems}
+                curve={0.55}
+                autoplay
+                speed={18}
+                direction="Left"
+                showCaptions
+                showNumbers
+                cardWidth={270}
+                cardHeight={380}
+                gap={34}
+                radius={12}
+                momentum={0.92}
+                paper="#efefed"
+                cardBorder="rgba(17, 17, 19, 0.24)"
+                captionSize={13}
+                captionWeight={500}
+                captionColor="#f7f4ee"
+                numberSize={10}
+                captionPadding={17}
+                captionFade={0.68}
+                style={{
+                  width: '100%',
+                  height: 'clamp(430px, 39vw, 640px)',
+                }}
+              />
+            </div>
           </div>
 
           <div className="image-work-index reveal">
