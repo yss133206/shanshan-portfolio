@@ -278,11 +278,6 @@ function About() {
         <div className="about-grid">
           <div className="about-portrait-wrap reveal">
             <div className="portrait-frame">
-              <img
-                src="./images/portrait-pink.jpg"
-                alt={`${profile.name}的个人插画形象`}
-                loading="lazy"
-              />
               <div className="portrait-overlay" />
               <span className="portrait-caption">
                 {profile.location}
