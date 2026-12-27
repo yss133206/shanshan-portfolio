@@ -2,8 +2,8 @@ export const profile = {
   name: '郁珊珊',
   englishName: 'YU SHANSHAN',
   role: '品牌内容策划 / 新媒体运营',
-  email: 'hello@shanshan.media',
-  wechat: 'ShanshanMedia',
+  email: '1610695419@qq.com',
+  wechat: 'Ayss051213b',
   intro:
     '我关注品牌如何被理解，也关心内容如何被记住。擅长从创意概念出发，用剪辑建立节奏、用视觉传递情绪，让内容既有审美表达，也具备清晰的传播目的。',
   profileNote:
