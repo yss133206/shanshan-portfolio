@@ -369,6 +369,7 @@ body {
 }
 
 .about-contact-row {
+  grid-template-columns: 1.4fr 1fr;
   background: var(--paper);
   border-color: var(--ink);
   box-shadow: 4px 4px 0 var(--ink);

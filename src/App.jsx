@@ -229,7 +229,6 @@ function Hero() {
           </i>
         </a>
         <div className="hero-bar-right">
-          <span>HANGZHOU · CN</span>
           <span>OPEN TO OPPORTUNITIES</span>
           <i aria-hidden="true">
             <b />
@@ -280,8 +279,6 @@ function About() {
             <div className="portrait-frame">
               <div className="portrait-overlay" />
               <span className="portrait-caption">
-                {profile.location}
-                <br />
                 OPEN TO OPPORTUNITIES
               </span>
             </div>
@@ -313,10 +310,6 @@ function About() {
               <div>
                 <span>WECHAT</span>
                 {profile.wechat}
-              </div>
-              <div>
-                <span>BASE</span>
-                {profile.location}
               </div>
             </div>
 
@@ -771,7 +764,7 @@ function LiveClock() {
     return () => window.clearInterval(timer)
   }, [])
 
-  return <span>{time} / HANGZHOU</span>
+  return <span>{time}</span>
 }
 
 function Contact() {
@@ -827,10 +820,6 @@ function Contact() {
             <div>
               <span>WECHAT</span>
               <p>{profile.wechat}</p>
-            </div>
-            <div>
-              <span>LOCATION</span>
-              <p>{profile.location}</p>
             </div>
             <div>
               <span>RESPONSE</span>

@@ -2,7 +2,6 @@ export const profile = {
   name: '郁珊珊',
   englishName: 'YU SHANSHAN',
   role: '品牌内容策划 / 新媒体运营',
-  location: '杭州 · 可远程协作',
   email: 'hello@shanshan.media',
   wechat: 'ShanshanMedia',
   intro:
